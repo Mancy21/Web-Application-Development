@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Donation Inventory Tracker</title>
+  <meta name="description" content="End-to-end donation intake, expiry & low-stock tracking, shelter wishlists, dispatch handover, and impact reporting." />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Auth View -->
+  <div id="authScreen" class="auth-screen" hidden>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+            <path d="m3.3 7 8.7 5 8.7-5" />
+            <path d="M12 22V12" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="auth-title">Donation Inventory Tracker</h1>
+          <p class="auth-subtitle">From donor intake to verified shelter handover</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="auth-form" autocomplete="on">
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <input id="loginEmail" name="email" type="email" required placeholder="you@organization.org" autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" required placeholder="Enter your password" autocomplete="current-password" />
+        </div>
+        <div id="loginError" class="inline-error" hidden></div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">Sign In</button>
+      </form>
+
+      <div class="demo-panel">
+        <div class="demo-label">Quick Demo Access (3 Core Roles)</div>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" data-demo-email="admin@donationtracker.org" data-demo-pass="Admin@123">
+            <strong>Admin</strong>
+            <span>Thresholds, approvals, audit logs</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-email="volunteer@donationtracker.org" data-demo-pass="Staff@123">
+            <strong>Volunteer / Staff</strong>
+            <span>Intake, pack &amp; deliver runs</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-email="shelter@silveroakhome.org" data-demo-pass="Shelter@123">
+            <strong>Shelter Rep</strong>
+            <span>Wishlists &amp; receipt sign-off</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace Shell -->
+  <div id="appShell" class="app-shell" hidden>
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+            <path d="m3.3 7 8.7 5 8.7-5" />
+            <path d="M12 22V12" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">DonationTracker</span>
+          <span class="brand-sub">Shelter Relief Ops</span>
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="userAvatar">A</div>
+          <div class="user-meta">
+            <div class="user-name" id="userName">User</div>
+            <div class="user-role" id="userRole">Role</div>
+          </div>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm btn-block">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            <p id="pageSubtitle" class="page-subtitle">Overview of stock health and active shelter operations</p>
+          </div>
+        </div>
+        <div id="topbarActions" class="topbar-actions"></div>
+      </header>
+
+      <main id="viewContainer" class="view-container"></main>
+    </div>
+
+    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Quick navigation"></nav>
+  </div>
+
+  <!-- Modal & Toast Containers -->
+  <div id="modalRoot" class="modal-backdrop" hidden>
+    <div id="modalDialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button type="button" id="modalCloseBtn" class="icon-btn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer" hidden></div>
+    </div>
+  </div>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/views.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

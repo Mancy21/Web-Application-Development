@@ -1,0 +1,97 @@
+{
+  "info": {
+    "name": "Donation Inventory Tracker API",
+    "description": "Ready-to-import Postman / Thunder Client collection for testing RBAC, donation intake, inventory alerts, shelter wishlists, dispatches, and CSV/PDF reports.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Login (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@donationtracker.org\",\n  \"password\": \"Admin@123\"\n}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Get Dashboard Summary",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/dashboard"
+      }
+    },
+    {
+      "name": "List Inventory (Filter Senior-Friendly)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/inventory?suitability=senior_friendly"
+      }
+    },
+    {
+      "name": "Get Expiry & Low-Stock Alerts",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/inventory/alerts"
+      }
+    },
+    {
+      "name": "Log Multi-Item Donation",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"donor\": { \"is_anonymous\": false, \"name\": \"Community Bakery\", \"phone\": \"+91 98111 22334\", \"email\": \"bakery@example.org\" },\n  \"collection_drive\": \"Weekend Drive\",\n  \"items\": [\n    { \"category\": \"groceries\", \"name\": \"Whole Wheat Flour\", \"quantity\": 15, \"unit\": \"kg\", \"expiry_date\": \"2027-06-30\", \"is_staple\": true, \"storage_location\": \"Rack A1\" },\n    { \"category\": \"books\", \"name\": \"Regional Short Stories\", \"quantity\": 8, \"book_language\": \"Hindi\", \"book_genre\": \"Fiction\", \"large_print\": true, \"storage_location\": \"Shelf C1\" }\n  ]\n}"
+        },
+        "url": "{{baseUrl}}/api/donations"
+      }
+    },
+    {
+      "name": "List Shelters",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/shelters"
+      }
+    },
+    {
+      "name": "List Dispatches",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/dispatches"
+      }
+    },
+    {
+      "name": "Export Impact Report (CSV)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/reports/impact.csv"
+      }
+    },
+    {
+      "name": "Export Impact Report (PDF)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/reports/impact.pdf"
+      }
+    }
+  ]
+}
