@@ -1,0 +1,11 @@
+# Donation Inventory Tracker — Python Dependencies
+#
+# This application uses only the Python 3.10+ standard library
+# (sqlite3, http.server, hashlib, hmac, secrets, json, csv, etc.).
+# No third-party packages are required to run the app or tests.
+#
+# Running `pip install -r requirements.txt` succeeds cleanly as a no-op.
+#
+# Optional development / testing tools (uncomment if desired):
+# pytest>=8.0.0
+# ruff>=0.6.0
